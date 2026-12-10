@@ -1,0 +1,284 @@
+[
+ {
+  "label": "전: 201 MLP 원본",
+  "ckpt": "so101_mlp_bc_p2p_v2.pt",
+  "eval": {
+   "train_start": {
+    "success_rate": 1.0,
+    "final_err_mean": 0.016901880502700806,
+    "final_err_median": 0.016901880502700806,
+    "reach_step": 204.0,
+    "smooth_d2": 0.00010846638906514272,
+    "jump_max": 0.020180515944957733,
+    "n": 1,
+    "track_err": 0.015817509964108467
+   },
+   "unseen_start": {
+    "success_rate": 1.0,
+    "final_err_mean": 0.017269283533096313,
+    "final_err_median": 0.017269283533096313,
+    "reach_step": 194.0,
+    "smooth_d2": 8.407596760662273e-05,
+    "jump_max": 0.013567030429840088,
+    "n": 1,
+    "track_err": 0.0417727530002594
+   },
+   "wide_start": {
+    "success_rate": 0.93,
+    "final_err_mean": 0.08183273673057556,
+    "final_err_median": 0.016960158944129944,
+    "reach_step": 197.06451612903226,
+    "smooth_d2": 0.00010247841419186443,
+    "jump_max": 0.011909165419638157,
+    "n": 100,
+    "track_err": 0.09636423736810684
+   },
+   "wide_start_goal": {
+    "success_rate": 0.0,
+    "final_err_mean": 1.2606085538864136,
+    "final_err_median": 1.3091850280761719,
+    "reach_step": NaN,
+    "smooth_d2": 9.710625454317778e-05,
+    "jump_max": 0.011150959879159927,
+    "n": 100,
+    "track_err": 0.4579058587551117
+   }
+  },
+  "sec": 2.3952126502990723
+ },
+ {
+  "label": "전: 202 RNN 원본",
+  "ckpt": "so101_rnn_bc_p2p_v2.pt",
+  "eval": {
+   "train_start": {
+    "success_rate": 1.0,
+    "final_err_mean": 0.07973015308380127,
+    "final_err_median": 0.07973015308380127,
+    "reach_step": 212.0,
+    "smooth_d2": 0.00014369329437613487,
+    "jump_max": 0.020661011338233948,
+    "n": 1,
+    "track_err": 0.03010718710720539
+   },
+   "unseen_start": {
+    "success_rate": 1.0,
+    "final_err_mean": 0.08028718829154968,
+    "final_err_median": 0.08028718829154968,
+    "reach_step": 134.0,
+    "smooth_d2": 0.00011220194573979825,
+    "jump_max": 0.012581117451190948,
+    "n": 1,
+    "track_err": 0.04311665892601013
+   },
+   "wide_start": {
+    "success_rate": 0.98,
+    "final_err_mean": 0.12229252606630325,
+    "final_err_median": 0.08024212718009949,
+    "reach_step": 182.69387755102042,
+    "smooth_d2": 0.00011827386333607137,
+    "jump_max": 0.01436896063387394,
+    "n": 100,
+    "track_err": 0.07923512905836105
+   },
+   "wide_start_goal": {
+    "success_rate": 0.0,
+    "final_err_mean": 1.239357352256775,
+    "final_err_median": 1.2922052145004272,
+    "reach_step": NaN,
+    "smooth_d2": 0.0001151339674834162,
+    "jump_max": 0.014286893419921398,
+    "n": 100,
+    "track_err": 0.44526374340057373
+   }
+  },
+  "sec": 1.862959623336792
+ },
+ {
+  "label": "후(STEP2-E): MLP 다양화+목표입력+유지구간",
+  "ckpt": "s2_mlp_E_D+hold100_s42.pt",
+  "eval": {
+   "train_start": {
+    "success_rate": 0.0,
+    "final_err_mean": 0.11972594261169434,
+    "final_err_median": 0.11972594261169434,
+    "reach_step": NaN,
+    "smooth_d2": 0.00027325868722982705,
+    "jump_max": 0.018024086952209473,
+    "n": 1,
+    "track_err": 0.05733081325888634
+   },
+   "unseen_start": {
+    "success_rate": 0.0,
+    "final_err_mean": 0.1197882890701294,
+    "final_err_median": 0.1197882890701294,
+    "reach_step": NaN,
+    "smooth_d2": 0.00022317982802633196,
+    "jump_max": 0.01518191397190094,
+    "n": 1,
+    "track_err": 0.1018846184015274
+   },
+   "wide_start": {
+    "success_rate": 0.0,
+    "final_err_mean": 0.7799285054206848,
+    "final_err_median": 0.1198420524597168,
+    "reach_step": NaN,
+    "smooth_d2": 0.0002558139094617218,
+    "jump_max": 0.019724227488040924,
+    "n": 100,
+    "track_err": 0.28041133284568787
+   },
+   "wide_start_goal": {
+    "success_rate": 0.06,
+    "final_err_mean": 1.2266862392425537,
+    "final_err_median": 0.3839447498321533,
+    "reach_step": 151.33333333333334,
+    "smooth_d2": 0.00027571371174417436,
+    "jump_max": 0.019741972908377647,
+    "n": 100,
+    "track_err": 0.4122593402862549
+   }
+  },
+  "sec": 1.9375030994415283
+ },
+ {
+  "label": "후(STEP2-E): RNN 다양화+목표입력+유지구간",
+  "ckpt": "s2_rnn_E_D+hold100_s42.pt",
+  "eval": {
+   "train_start": {
+    "success_rate": 0.0,
+    "final_err_mean": 1.3727288246154785,
+    "final_err_median": 1.3727288246154785,
+    "reach_step": NaN,
+    "smooth_d2": 0.0002822272654157132,
+    "jump_max": 0.0197141170501709,
+    "n": 1,
+    "track_err": 0.4079437851905823
+   },
+   "unseen_start": {
+    "success_rate": 0.0,
+    "final_err_mean": 1.9223592281341553,
+    "final_err_median": 1.9223592281341553,
+    "reach_step": NaN,
+    "smooth_d2": 0.0002847529831342399,
+    "jump_max": 0.01590871810913086,
+    "n": 1,
+    "track_err": 0.4934566617012024
+   },
+   "wide_start": {
+    "success_rate": 0.0,
+    "final_err_mean": 1.7646671533584595,
+    "final_err_median": 1.7041265964508057,
+    "reach_step": NaN,
+    "smooth_d2": 0.0003048469952773303,
+    "jump_max": 0.02291301265358925,
+    "n": 100,
+    "track_err": 0.530573844909668
+   },
+   "wide_start_goal": {
+    "success_rate": 0.01,
+    "final_err_mean": 1.2244137525558472,
+    "final_err_median": 1.2036104202270508,
+    "reach_step": 278.0,
+    "smooth_d2": 0.00026062672259286046,
+    "jump_max": 0.018350228667259216,
+    "n": 100,
+    "track_err": 0.407888799905777
+   }
+  },
+  "sec": 1.9631154537200928
+ },
+ {
+  "label": "후(STEP5 최종): MLP",
+  "ckpt": "s5_final_mlp_s42.pt",
+  "eval": {
+   "train_start": {
+    "success_rate": 1.0,
+    "final_err_mean": 0.06309065222740173,
+    "final_err_median": 0.06309065222740173,
+    "reach_step": 149.0,
+    "smooth_d2": 0.0002096776443067938,
+    "jump_max": 0.02198660373687744,
+    "n": 1,
+    "track_err": 0.025136539712548256
+   },
+   "unseen_start": {
+    "success_rate": 1.0,
+    "final_err_mean": 0.06307020783424377,
+    "final_err_median": 0.06307020783424377,
+    "reach_step": 173.0,
+    "smooth_d2": 0.00012708333088085055,
+    "jump_max": 0.016564518213272095,
+    "n": 1,
+    "track_err": 0.03341556340456009
+   },
+   "wide_start": {
+    "success_rate": 0.94,
+    "final_err_mean": 0.18284231424331665,
+    "final_err_median": 0.06308780610561371,
+    "reach_step": 163.13829787234042,
+    "smooth_d2": 0.00020561348355840892,
+    "jump_max": 0.01883132942020893,
+    "n": 100,
+    "track_err": 0.07225359976291656
+   },
+   "wide_start_goal": {
+    "success_rate": 0.75,
+    "final_err_mean": 0.18999440968036652,
+    "final_err_median": 0.06459914147853851,
+    "reach_step": 169.50666666666666,
+    "smooth_d2": 0.00018891470972448587,
+    "jump_max": 0.018240129575133324,
+    "n": 100,
+    "track_err": 0.10616067051887512
+   }
+  },
+  "sec": 1.5778398513793945
+ },
+ {
+  "label": "후(STEP7): LSTM",
+  "ckpt": "s7_final_lstm_s42.pt",
+  "eval": {
+   "train_start": {
+    "success_rate": 1.0,
+    "final_err_mean": 0.042255014181137085,
+    "final_err_median": 0.042255014181137085,
+    "reach_step": 205.0,
+    "smooth_d2": 0.00013239264080766588,
+    "jump_max": 0.012551575899124146,
+    "n": 1,
+    "track_err": 0.024969862774014473
+   },
+   "unseen_start": {
+    "success_rate": 1.0,
+    "final_err_mean": 0.04903540015220642,
+    "final_err_median": 0.04903540015220642,
+    "reach_step": 193.0,
+    "smooth_d2": 0.0001577917137183249,
+    "jump_max": 0.016355842351913452,
+    "n": 1,
+    "track_err": 0.06092214584350586
+   },
+   "wide_start": {
+    "success_rate": 0.74,
+    "final_err_mean": 0.3707590401172638,
+    "final_err_median": 0.04976321756839752,
+    "reach_step": 205.59459459459458,
+    "smooth_d2": 0.00017836684128269553,
+    "jump_max": 0.016964983195066452,
+    "n": 100,
+    "track_err": 0.18639998137950897
+   },
+   "wide_start_goal": {
+    "success_rate": 0.7,
+    "final_err_mean": 0.745298445224762,
+    "final_err_median": 0.06037595868110657,
+    "reach_step": 177.75714285714287,
+    "smooth_d2": 0.00016655694344080985,
+    "jump_max": 0.01704856939613819,
+    "n": 100,
+    "track_err": 0.2725290358066559
+   }
+  },
+  "sec": 2.436981201171875
+ }
+]

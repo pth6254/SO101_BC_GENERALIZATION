@@ -1,0 +1,4 @@
+  s6_before                                wide_start 87±2%
+  s6_after                                 wide_start_goal 62±2%
+before {'best_test_epoch': 103, 'best_test_mse': 9.610828012228013e-06, 'final_test_mse': 1.0090713699658712e-05, 'best_succ_epoch': 10, 'best_succ': 93.66666666666667, 'succ_by_epoch': {1: 0.0, 10: 93.7, 20: 93.7, 30: 92.7, 40: 93.3, 50: 93.0, 60: 92.7, 70: 92.0, 80: 91.0, 90: 89.0, 100: 88.0, 110: 87.7, 120: 88.3, 130: 88.0, 140: 87.3, 150: 87.3}, 'ood_final': 0.10776819966634114, 'ood_min_epoch': 15}
+after {'best_test_epoch': 44, 'best_test_mse': 0.011915371788872614, 'final_test_mse': 0.012823392656114365, 'best_succ_epoch': 40, 'best_succ': 71.0, 'succ_by_epoch': {1: 53.3, 10: 53.7, 20: 60.0, 30: 70.0, 40: 71.0, 50: 67.0, 60: 67.0, 70: 68.0, 80: 65.7, 90: 65.3, 100: 63.0, 110: 66.7, 120: 63.7, 130: 62.7, 140: 59.7, 150: 61.7}, 'ood_final': None, 'ood_min_epoch': None}

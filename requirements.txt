@@ -1,0 +1,6 @@
+# 검증한 버전 (Python 3.12, Ubuntu 24.04)
+torch>=2.2        # 2.11.0 에서 검증
+mujoco>=3.1       # 4.0.1 에서 검증
+numpy>=1.26       # 2.5.5 에서 검증
+matplotlib>=3.8   # 3.11.2 에서 검증 (STEP 6 그래프)
+glfw              # viewer.py / 원본 201·202 창 표시

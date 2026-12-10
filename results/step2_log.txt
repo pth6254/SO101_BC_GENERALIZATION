@@ -1,0 +1,40 @@
+  s2_mlp_A_fixed                           train_start 100±0% | unseen_start 100±0% | wide_start 93±1% | wide_start_goal 0±0%
+  s2_mlp_B_wideStart                       train_start 0±0% | unseen_start 33±47% | wide_start 29±15% | wide_start_goal 0±0%
+  s2_mlp_C_wideStartGoal_noGoalIn          train_start 0±0% | unseen_start 0±0% | wide_start 0±0% | wide_start_goal 0±0%
+  s2_mlp_D_wideStartGoal_goalIn            train_start 0±0% | unseen_start 0±0% | wide_start 0±0% | wide_start_goal 0±0%
+  s2_mlp_E_D+hold100                       train_start 0±0% | unseen_start 0±0% | wide_start 0±0% | wide_start_goal 4±2%
+  s2_rnn_A_fixed                           train_start 100±0% | unseen_start 100±0% | wide_start 93±2% | wide_start_goal 0±0%
+  s2_rnn_B_wideStart                       train_start 0±0% | unseen_start 100±0% | wide_start 56±0% | wide_start_goal 0±0%
+  s2_rnn_C_wideStartGoal_noGoalIn          train_start 0±0% | unseen_start 0±0% | wide_start 0±0% | wide_start_goal 0±0%
+  s2_rnn_D_wideStartGoal_goalIn            train_start 0±0% | unseen_start 0±0% | wide_start 0±0% | wide_start_goal 0±0%
+  s2_rnn_E_D+hold100                       train_start 0±0% | unseen_start 0±0% | wide_start 0±0% | wide_start_goal 1±0%
+# STEP 2 — 데이터 다양화 전/후 관찰표
+
+모델 구조·EPOCHS·LR·BATCH는 원본과 같고 데이터만 바꿨습니다. 학습 시드 3개(42/43/44)의 평균±표준편차이고,
+평가는 시나리오마다 같은 시작/목표 100개(무작위 시나리오)로 했습니다. 성공 = 최종 관절 최대 오차 ≤ 0.1 rad.
+
+## 관찰표 1 — 다양화 전
+
+| 원본 모델 (STEP 1, 단일 실행) | Test MSE | 성공률: train_start | 성공률: unseen_start | 성공률: wide_start | 성공률: wide_start_goal |
+|---|---|---|---|---|---|
+| 201 MLP (원본) | 1.17e-05 | 100% | 100% | 93% | 0% |
+| 202 RNN (원본) | 1.29e-04 | 100% | 100% | 98% | 0% |
+
+| 실험 | 데이터 수 | Test MSE | 학습 시간 [s] | 성공률: 학습 시작점→고정 목표 | 성공률: 미학습 시작점→고정 목표 | 성공률: 무작위 시작점 100개→고정 목표 | 성공률: 무작위 시작점→무작위 목표 100개 | 최종오차 중앙값 [rad] (무작위 시작점→무작위 목표 100개) | 부드러움 Δ²a (x1e-4) |
+|---|---|---|---|---|---|---|---|---|---|
+| s2_mlp_A_fixed | 8000 | 1.75e-05 | 10.7±2.2 | 100±0% | 100±0% | 93±1% | 0±0% | 1.296±0.036 | 0.99±0.10 |
+| s2_rnn_A_fixed | 8000 | 1.39e-05 | 12.3±1.9 | 100±0% | 100±0% | 93±2% | 0±0% | 1.333±0.047 | 1.20±0.04 |
+
+## 관찰표 2 — 다양화 후
+
+| 실험 | 데이터 수 | Test MSE | 학습 시간 [s] | 성공률: 학습 시작점→고정 목표 | 성공률: 미학습 시작점→고정 목표 | 성공률: 무작위 시작점 100개→고정 목표 | 성공률: 무작위 시작점→무작위 목표 100개 | 최종오차 중앙값 [rad] (무작위 시작점→무작위 목표 100개) | 부드러움 Δ²a (x1e-4) |
+|---|---|---|---|---|---|---|---|---|---|
+| s2_mlp_B_wideStart | 8000 | 3.19e-02 | 7.8±1.6 | 0±0% | 33±47% | 29±15% | 0±0% | 2.024±0.318 | 5.09±0.67 |
+| s2_mlp_C_wideStartGoal_noGoalIn | 8000 | 1.09e-01 | 9.1±1.3 | 0±0% | 0±0% | 0±0% | 0±0% | 2.283±0.055 | 11.87±0.90 |
+| s2_mlp_D_wideStartGoal_goalIn | 8000 | 6.11e-02 | 7.8±4.4 | 0±0% | 0±0% | 0±0% | 0±0% | 2.096±0.138 | 3.29±0.10 |
+| s2_mlp_E_D+hold100 | 16000 | 2.72e-02 | 10.6±0.7 | 0±0% | 0±0% | 0±0% | 4±2% | 0.786±0.330 | 2.85±0.10 |
+| s2_rnn_B_wideStart | 8000 | 3.20e-02 | 21.8±5.6 | 0±0% | 100±0% | 56±0% | 0±0% | 1.411±0.016 | 2.60±0.20 |
+| s2_rnn_C_wideStartGoal_noGoalIn | 8000 | 8.93e-02 | 16.2±6.0 | 0±0% | 0±0% | 0±0% | 0±0% | 2.178±0.121 | 6.84±0.20 |
+| s2_rnn_D_wideStartGoal_goalIn | 8000 | 7.32e-02 | 14.2±2.9 | 0±0% | 0±0% | 0±0% | 0±0% | 1.600±0.112 | 2.79±0.11 |
+| s2_rnn_E_D+hold100 | 16000 | 3.80e-02 | 19.3±1.2 | 0±0% | 0±0% | 0±0% | 1±0% | 0.992±0.152 | 2.52±0.07 |
+

@@ -1,0 +1,24 @@
+  s5_base(STEP4 best)                      train_start 0±0% | unseen_start 67±47% | wide_start 39±28% | wide_start_goal 13±1%
+  s5_+norm                                 train_start 33±47% | unseen_start 33±47% | wide_start 24±33% | wide_start_goal 9±2%
+  s5_+resid                                train_start 67±47% | unseen_start 67±47% | wide_start 49±28% | wide_start_goal 18±4%
+  s5_+goalrel                              train_start 0±0% | unseen_start 0±0% | wide_start 16±23% | wide_start_goal 12±3%
+  s5_+norm+resid                           train_start 67±47% | unseen_start 67±47% | wide_start 61±43% | wide_start_goal 28±5%
+  s5_+norm+resid+goalrel                   train_start 100±0% | unseen_start 67±47% | wide_start 77±4% | wide_start_goal 51±3%
+  s5_+norm+resid+goalrel,lr=3e-3           train_start 100±0% | unseen_start 100±0% | wide_start 93±3% | wide_start_goal 71±4%
+  s5_+norm+resid+goalrel,data x5           train_start 100±0% | unseen_start 100±0% | wide_start 64±4% | wide_start_goal 56±0%
+# STEP 5 — 개선 기법 적용
+
+기준 = STEP 4 최고 조합(HIDDEN 256). 시드 3개 평균±표준편차.
+
+| 실험 | 정규화 | 잔차 | 상대목표 | LR | 에피소드 | Test MSE | 학습 시간 [s] | 성공률: 미학습 시작점→고정 목표 | 성공률: 무작위 시작점 100개→고정 목표 | 성공률: 무작위 시작점→무작위 목표 100개 | 최종오차 중앙값 [rad] (무작위 시작점→무작위 목표 100개) | 부드러움 Δ²a (x1e-4) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| s5_base(STEP4 best) |  |  |  | 0.001 | 100 | 2.22e-02 | 37.6±9.9 | 67±47% | 39±28% | 13±1% | 0.221±0.024 | 2.05±0.04 |
+| s5_+norm | O |  |  | 0.001 | 100 | 2.34e-02 | 37.6±5.2 | 33±47% | 24±33% | 9±2% | 0.262±0.012 | 2.20±0.04 |
+| s5_+resid |  | O |  | 0.001 | 100 | 1.77e-02 | 34.3±5.1 | 67±47% | 49±28% | 18±4% | 0.301±0.063 | 1.60±0.04 |
+| s5_+goalrel |  |  | O | 0.001 | 100 | 2.05e-02 | 42.1±5.2 | 0±0% | 16±23% | 12±3% | 1.316±0.322 | 2.80±0.06 |
+| s5_+norm+resid | O | O |  | 0.001 | 100 | 1.66e-02 | 39.6±6.3 | 67±47% | 61±43% | 28±5% | 0.156±0.018 | 1.59±0.02 |
+| s5_+norm+resid+goalrel | O | O | O | 0.001 | 100 | 1.41e-02 | 34.2±7.8 | 67±47% | 77±4% | 51±3% | 0.106±0.015 | 1.77±0.05 |
+| **s5_+norm+resid+goalrel,lr=3e-3 ★** | O | O | O | 0.003 | 100 | 1.21e-02 | 32.9±8.9 | 100±0% | 93±3% | 71±4% | 0.060±0.006 | 1.78±0.08 |
+| s5_+norm+resid+goalrel,data x5 | O | O | O | 0.001 | 500 | 8.82e-03 | 81.4±0.5 | 100±0% | 64±4% | 56±0% | 0.048±0.002 | 2.10±0.05 |
+
+**최종 MLP = `s5_+norm+resid+goalrel,lr=3e-3`**: 무작위 시작+목표 성공률 13% → 71% (데이터 양은 원본과 동일). 체크포인트: `checkpoints/s5_final_mlp_s42.pt`

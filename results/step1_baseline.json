@@ -1,0 +1,151 @@
+[
+ {
+  "name": "201 MLP (원본)",
+  "test_mse": 1.17e-05,
+  "train_time": 11.413181781768799,
+  "eval": {
+   "train_start": {
+    "success_rate": 1.0,
+    "final_err_mean": 0.016901880502700806,
+    "final_err_median": 0.016901880502700806,
+    "reach_step": 204.0,
+    "smooth_d2": 0.00010846638906514272,
+    "jump_max": 0.020180515944957733,
+    "n": 1,
+    "track_err": 0.015817509964108467
+   },
+   "unseen_start": {
+    "success_rate": 1.0,
+    "final_err_mean": 0.017269283533096313,
+    "final_err_median": 0.017269283533096313,
+    "reach_step": 194.0,
+    "smooth_d2": 8.407596760662273e-05,
+    "jump_max": 0.013567030429840088,
+    "n": 1,
+    "track_err": 0.0417727530002594
+   },
+   "wide_start": {
+    "success_rate": 0.93,
+    "final_err_mean": 0.08183273673057556,
+    "final_err_median": 0.016960158944129944,
+    "reach_step": 197.06451612903226,
+    "smooth_d2": 0.00010247841419186443,
+    "jump_max": 0.011909161694347858,
+    "n": 100,
+    "track_err": 0.09636423736810684
+   },
+   "wide_start_goal": {
+    "success_rate": 0.0,
+    "final_err_mean": 1.2606085538864136,
+    "final_err_median": 1.3091850280761719,
+    "reach_step": NaN,
+    "smooth_d2": 9.710620361147448e-05,
+    "jump_max": 0.011150960810482502,
+    "n": 100,
+    "track_err": 0.4579058587551117
+   }
+  },
+  "log": "[*] 사용 디바이스: cuda\n[*] MuJoCo XML 로드 성공: /home/user/PROJECT/SO101_BC_GENERALIZATION/baseline_original/scene.xml\n[*] MuJoCo 환경에서 100세트(총 10000 steps) P2P 데모 수집 중...\n[*] 총 생성된 (s_t -> a_t) 데이터 수: 10000 개\n\n[*] MLP Behavior Cloning 학습 시작...\nEpoch 01/40 | Train MSE = 0.008639\nEpoch 05/40 | Train MSE = 0.000014\nEpoch 10/40 | Train MSE = 0.000012\nEpoch 15/40 | Train MSE = 0.000012\nEpoch 20/40 | Train MSE = 0.000012\nEpoch 25/40 | Train MSE = 0.000013\nEpoch 30/40 | Train MSE = 0.000012\nEpoch 35/40 | Train MSE = 0.000011\nEpoch 40/40 | Train MSE = 0.000013\n\n[Test MSE Loss]: 0.0000117\n[*] 모델 가중치 저장 완료: /home/user/PROJECT/SO101_BC_GENERALIZATION/baseline_original/so101_mlp_bc_p2p_v2.pt\n",
+  "epochs": 40,
+  "lr": 0.001,
+  "batch": 64
+ },
+ {
+  "name": "202 RNN (원본)",
+  "test_mse": 0.0001286,
+  "train_time": 7.033046722412109,
+  "eval": {
+   "train_start": {
+    "success_rate": 1.0,
+    "final_err_mean": 0.07973015308380127,
+    "final_err_median": 0.07973015308380127,
+    "reach_step": 212.0,
+    "smooth_d2": 0.00014369329437613487,
+    "jump_max": 0.020661011338233948,
+    "n": 1,
+    "track_err": 0.03010718710720539
+   },
+   "unseen_start": {
+    "success_rate": 1.0,
+    "final_err_mean": 0.08028718829154968,
+    "final_err_median": 0.08028718829154968,
+    "reach_step": 134.0,
+    "smooth_d2": 0.00011220194573979825,
+    "jump_max": 0.012581117451190948,
+    "n": 1,
+    "track_err": 0.04311665892601013
+   },
+   "wide_start": {
+    "success_rate": 0.98,
+    "final_err_mean": 0.12229254096746445,
+    "final_err_median": 0.08024214208126068,
+    "reach_step": 182.69387755102042,
+    "smooth_d2": 0.0001182740816147998,
+    "jump_max": 0.01436896063387394,
+    "n": 100,
+    "track_err": 0.07923512160778046
+   },
+   "wide_start_goal": {
+    "success_rate": 0.0,
+    "final_err_mean": 1.239357352256775,
+    "final_err_median": 1.2922052145004272,
+    "reach_step": NaN,
+    "smooth_d2": 0.00011513411300256848,
+    "jump_max": 0.014286892488598824,
+    "n": 100,
+    "track_err": 0.44526374340057373
+   }
+  },
+  "log": "[*] 사용 디바이스: cuda\n[*] MuJoCo 환경에서 100세트(총 10000 steps) 데모 데이터 수집 중...\n\n[*] 바닐라 RNN Behavior Cloning 학습 시작...\nEpoch 01/35 | Train MSE: 0.004892\nEpoch 05/35 | Train MSE: 0.000213\nEpoch 10/35 | Train MSE: 0.000149\nEpoch 15/35 | Train MSE: 0.000129\nEpoch 20/35 | Train MSE: 0.000122\nEpoch 25/35 | Train MSE: 0.000116\nEpoch 30/35 | Train MSE: 0.000109\nEpoch 35/35 | Train MSE: 0.000108\n\n[Test MSE Loss]: 0.0001286\n[*] 모델 가중치 저장 완료: /home/user/PROJECT/SO101_BC_GENERALIZATION/baseline_original/so101_rnn_bc_p2p_v2.pt\n",
+  "epochs": 35,
+  "lr": 0.001,
+  "batch": 64
+ },
+ {
+  "name": "전문가(참고)",
+  "test_mse": 0.0,
+  "train_time": 0.0,
+  "eval": {
+   "train_start": {
+    "success_rate": 1.0,
+    "final_err_mean": 0.0028086304664611816,
+    "final_err_median": 0.0028086304664611816,
+    "reach_step": 200.0,
+    "smooth_d2": 7.927319529699162e-05,
+    "jump_max": 0.019696302711963654,
+    "n": 1,
+    "track_err": 0.0
+   },
+   "unseen_start": {
+    "success_rate": 1.0,
+    "final_err_mean": 0.0003141164779663086,
+    "final_err_median": 0.0003141164779663086,
+    "reach_step": 203.0,
+    "smooth_d2": 5.846919884788804e-05,
+    "jump_max": 0.019696295261383057,
+    "n": 1,
+    "track_err": 0.0
+   },
+   "wide_start": {
+    "success_rate": 1.0,
+    "final_err_mean": 0.0030159142334014177,
+    "final_err_median": 0.0007072389125823975,
+    "reach_step": 175.97,
+    "smooth_d2": 6.203414523042738e-05,
+    "jump_max": 0.01956026256084442,
+    "n": 100,
+    "track_err": 0.0
+   },
+   "wide_start_goal": {
+    "success_rate": 1.0,
+    "final_err_mean": 0.0010930811986327171,
+    "final_err_median": 0.00045461952686309814,
+    "reach_step": 152.49,
+    "smooth_d2": 5.6971897720359266e-05,
+    "jump_max": 0.018810279667377472,
+    "n": 100,
+    "track_err": 0.0
+   }
+  }
+ }
+]
