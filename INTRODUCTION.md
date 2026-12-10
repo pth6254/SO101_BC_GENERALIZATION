@@ -43,6 +43,7 @@ Python · PyTorch · MuJoCo · NumPy · Matplotlib
 
 ## 더 보기
 
-- 단계별 실험표와 해석: [README.md](README.md)
+- 쉬운 설명과 실행 방법: [README.md](README.md)
+- 단계별 실험표와 해석: [docs/REPORT.md](docs/REPORT.md)
 - 단계별 원자료: [results/](results/)
 - 이 프로젝트의 최종 모델 레시피는 ROS 2 / Gazebo 실습 프로젝트 [SO101_BC_ROS2_GAZEBO](https://github.com/pth6254/SO101_BC_ROS2_GAZEBO)의 Action Server(임의 목표 이동)에 사용했습니다.
